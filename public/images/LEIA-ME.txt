@@ -1,0 +1,36 @@
+UNIVERSO DE AETHRION — PACOTE DE ARTES
+
+COMO ENVIAR AO GITHUB
+1. Abra o repositório universo-aethrion.
+2. Entre na pasta public/images (ela já existe).
+3. Envie as pastas atlas, livro, heraldica e personagens mantendo a estrutura abaixo.
+4. Não envie a pasta public inteira para dentro de public/images: envie somente as quatro pastas listadas.
+
+ESTRUTURA FINAL NO REPOSITÓRIO
+public/images/
+  atlas/
+    mapa-mundi-aethrion.webp
+    continentes/
+      vardhena.webp
+      eryndor.webp
+  livro/
+    capa-frontal.png
+    capa-completa.png
+  heraldica/
+    estandarte-mortis-aurea.png
+  personagens/
+    prancha-personagens-original.png
+    kai.webp
+    althea-valtheris.webp
+    edric.webp
+    maerwen.webp
+    ludwig-lathar.webp
+    valerius-noxus.webp
+    criatura-da-floresta.webp
+
+OBSERVAÇÕES
+- O mapa-múndi e as cartas continentais são as artes originais fornecidas.
+- A capa-frontal é a capa vertical para o mockup/CTA da Amazon; a capa-completa é a arte integral de capa, lombada e contracapa.
+- O estandarte é o símbolo imperial de Mortis Aurea enviado por você.
+- Os sete arquivos individuais de personagens são recortes da primeira faixa da prancha original, preservando retrato e legenda. Não são retratos novos independentes.
+- O arquivo prancha-personagens-original.webp/png fica como referência completa para composições futuras.
