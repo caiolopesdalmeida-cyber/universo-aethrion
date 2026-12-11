@@ -56,3 +56,5 @@ jobs:
             git commit -m "Add extracted Aethrion visual assets"
             git push origin main
           fi
+
+# Extraction workflow installed for the archive already uploaded under public/images.
