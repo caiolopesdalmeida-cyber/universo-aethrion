@@ -17,3 +17,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2d28f;outline-offset:4p
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-pin{min-width:120px;padding:9px 12px;font-size:13px}.world-pin small{font-size:12px}.local-pin{font-size:10px;padding:7px 10px}.intro-standard{height:260px}}
 @media(max-width:760px){.site-header{height:72px}.home-hero{min-height:calc(90svh - 72px)}.hero-backdrop{background-position:58% center}.intro:before{inset:13px}.intro-standard{width:190px;height:245px}.intro-title{font-size:18px}.world-map-frame{aspect-ratio:1536/1024}.world-map-frame>img{object-fit:cover;height:100%}.world-pin{min-width:0;padding:8px 10px;font-size:10px;gap:2px}.world-pin small{font-size:10px}.vardhena-pin{left:46%;top:50%}.eryndor-pin{left:82%;top:24%}.map-compass{font-size:9px}.continent-map-frame{aspect-ratio:3/4}.continent-map-frame>img{object-fit:contain}.local-pin{font-size:8px;padding:6px 8px;max-width:140px}.north-pin{left:52%;top:14%}.ghanivart-pin{left:26%;top:43%}.mortis-pin{left:62%;top:52%}.valthera-pin{left:54%;top:85%}.luminar-pin{left:60%;top:38%}.mirialis-pin{left:30%;top:70%}.character-grid{grid-template-columns:1fr}.character-card{min-height:490px}.character-dialog-inner{grid-template-columns:1fr;max-height:85svh;overflow:auto}.character-dialog-inner>img{max-height:260px;object-position:center 20%}.atlas-map-section{padding-top:45px}}
 @media(prefers-reduced-motion:reduce){.intro{display:none!important}.intro-active{overflow:auto}.intro-active .site-header,.intro-active main,.intro-active .site-footer{visibility:visible}.hero-backdrop{animation:none}.intro-standard{animation:none}}
+
+/* Correções de identidade e navegação solicitadas para o projeto existente. */
+.wordmark-globe{display:block;width:42px;height:42px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 0 10px #bd914855)}
+.wordmark{gap:12px}
+@media(max-width:760px){.wordmark-globe{width:34px;height:34px}.wordmark{font-size:10px;letter-spacing:.07em}}
+.hero-backdrop{background-image:linear-gradient(90deg,rgba(5,5,4,.91) 0%,rgba(5,5,4,.68) 42%,rgba(5,5,4,.08) 100%),linear-gradient(0deg,#090807 0%,transparent 34%),url('/images/aethrion-hero.webp');background-position:center;background-size:cover;filter:saturate(.88)}
+.hero-secondary-link{display:inline-block;margin-left:22px;color:var(--gold2);font:11px var(--display);letter-spacing:.1em;text-decoration:none;border-bottom:1px solid #bd914877;padding:12px 0}
+.hero-secondary-link:hover{color:#fff}
+.book-series{font:10px var(--display)!important;letter-spacing:.18em;color:var(--gold)!important;margin:12px 0!important}
+.chronicle-copy .book-intro{font:italic 25px var(--body);color:#f0d7a0;margin-top:10px}
+.book-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.book-author{font:italic 16px var(--body);color:#b8a783}
+.book-art img{width:100%;height:auto;display:block;object-fit:contain}
+.map-hotspot{position:absolute;z-index:4;display:block;transform:translate(-50%,-50%);width:var(--hotspot-width,22%);height:var(--hotspot-height,4.4%);padding:0;margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;clip-path:none;cursor:pointer}
+.map-hotspot:hover{background:rgba(255,226,160,.08);box-shadow:0 0 0 1px rgba(245,215,155,.25),0 0 20px rgba(245,215,155,.12)}
+.map-hotspot:focus-visible{outline:2px solid #f2d28f;outline-offset:3px;background:rgba(255,226,160,.12)}
+.north-hotspot{left:54%;top:12%;--hotspot-width:23%;--hotspot-height:5%}
+.ghanivart-hotspot{left:28%;top:29%;--hotspot-width:20%;--hotspot-height:6%}
+.mortis-hotspot{left:63%;top:35%;--hotspot-width:25%;--hotspot-height:6%}
+.valthera-hotspot{left:57%;top:45%;--hotspot-width:28%;--hotspot-height:6%}
+.luminar-hotspot{left:62%;top:27%;--hotspot-width:24%;--hotspot-height:6%}
+.eryndor-entity-mask{position:absolute;z-index:3;left:53%;top:80.5%;width:43%;height:11.5%;pointer-events:none;background:linear-gradient(135deg,#ead7ad 0%,#ddc18a 48%,#f0dfba 100%);border-top:1px solid #9c7138;border-bottom:1px solid #9c7138;box-shadow:inset 0 0 0 2px rgba(255,244,210,.24)}
+.eryndor-entity-mask:after{content:"";position:absolute;inset:5px;border:1px solid rgba(126,86,39,.24)}
+.character-card[data-character-portrait="mirialis-selevim"] .portrait-art{background-image:linear-gradient(145deg,#1b1710,#080706)!important}
+@media(max-width:760px){.hero-secondary-link{display:block;width:max-content;margin:14px 0 0}.book-actions{align-items:flex-start;flex-direction:column}}
