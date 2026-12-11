@@ -83,7 +83,7 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo liter√
           if (button.dataset.portrait) { portrait.src = button.dataset.portrait; portrait.alt = `Retrato de ${button.dataset.character || 'personagem'}`; portrait.hidden = false; }
           else { portrait.hidden = true; portrait.removeAttribute('src'); portrait.alt = ''; }
         }
-        const frame = button.closest('.map-frame');
+        const frame = button.closest<HTMLElement>('.map-frame');
         if (frame && button.dataset.city) {
           const frameRect = frame.getBoundingClientRect();
           const pinRect = button.getBoundingClientRect();
