@@ -1,0 +1,58 @@
+name: Extract uploaded Aethrion image assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/images/universo-aethrion-assets.zip"
+      - ".github/workflows/extract-aethrion-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Extract image assets safely
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          archive = Path("public/images/universo-aethrion-assets.zip")
+          destination = Path("public/images")
+          with ZipFile(archive) as z:
+              members = z.namelist()
+              for name in members:
+                  p = Path(name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe archive path: {name}")
+                  if not name.startswith("public/images/"):
+                      raise SystemExit(f"Unexpected archive path: {name}")
+              for info in z.infolist():
+                  if info.is_dir():
+                      continue
+                  relative = Path(info.filename).relative_to("public/images")
+                  if not relative.parts:
+                      continue
+                  target = destination / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as source, target.open("wb") as output:
+                      shutil.copyfileobj(source, output)
+          archive.unlink()
+          PY
+      - name: Commit extracted assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images
+          if ! git diff --cached --quiet; then
+            git commit -m "Add extracted Aethrion visual assets"
+            git push origin main
+          fi
