@@ -35,8 +35,7 @@ export const continents = [
     hydrography: 'Canais, correntes, estreitos e rotas marítimas',
     economy: 'Comércio, navegação, estaleiros e rotas marítimas',
     regions: [
-      { name: 'Luminar', detail: 'Cidade na maior ilha de Eryndor, junto a uma baía profunda protegida por promontórios de pedra. Seus estaleiros, galpões e docas sustentam o comércio marítimo. Não se sabe ao certo quem a governa; a influência da cidade vem dos navios e do controle das passagens.' },
-      { name: 'Mirialis Selevim', detail: 'Casa influente de Eryndor, associada às rotas marítimas oficiais e não oficiais, conforme a carta de referência fornecida pelo autor.' },
+      { name: 'Luminar', detail: 'Cidade na maior ilha de Eryndor, junto a uma baía profunda protegida por promontórios de pedra. Seus estaleiros, galpões e docas sustentam o comércio marítimo. A cidade é governada por um Conselho das Casas Mercantes e dos Capitães. Sua influência nasce dos navios, dos estaleiros e do controle das passagens.' },
     ],
   },
 ];
@@ -48,5 +47,6 @@ export const characters = [
   { slug: 'maerwen', name: 'Maerwen', role: 'A costureira', note: 'A costureira cujas mãos aparecem na história da construção do estandarte.', portrait: null },
   { slug: 'ludwig-lathar', name: 'Ludwig Lathar', role: 'O nobre', note: 'Nobre e aliado de Kai.', portrait: null },
   { slug: 'valerius-noxus', name: 'Valerius Noxus', role: 'O rival', note: 'Senhor do Norte e rival político de Kai.', portrait: null },
-  { slug: 'criatura-da-floresta', name: 'A Criatura da Floresta', role: 'O monstro', note: 'Uma criatura corrompida que habita a floresta.', portrait: null },
+  { slug: 'criatura-da-floresta', name: 'A Criatura da Floresta', role: 'O monstro', note: 'Uma criatura monstruosa que representa o terror das matas.', portrait: null },
+  { slug: 'mirialis-selevim', name: 'Mirialis Selevim', role: 'A Casa Selevim', note: 'Figura ligada à Casa Selevim, influente nas rotas marítimas oficiais e não oficiais de Eryndor.', portrait: null },
 ];

@@ -20,8 +20,15 @@ npm run build
 ## Conteúdo e cânone
 O conteúdo inicial está centralizado em `src/data/world.ts`. Apenas informações confirmadas nos materiais fornecidos são tratadas como cânone. Lacunas são marcadas como conteúdo a confirmar.
 
-## Assets pendentes de integração
-Os mapas e retratos anexados pelo autor ainda precisam ser exportados para `public/images/` com os nomes indicados em `src/data/world.ts`. Até lá, as páginas usam fundos atmosféricos e estados de fallback, sem apresentar imagens genéricas como retratos canônicos.
+## Assets integrados
+As artes fornecidas pelo autor estão organizadas em `public/images/`:
+- `atlas/mapa-mundi-aethrion.webp` — mapa-múndi clicável.
+- `atlas/continentes/vardhena.webp` e `eryndor.webp` — cartas continentais.
+- `heraldica/estandarte-mortis-aurea.png` — estandarte imperial usado na abertura.
+- `livro/capa-frontal.png` e `capa-completa.png` — capas do Livro I.
+- `personagens/*.webp` — retratos individuais usados no arquivo de personagens.
+
+Os registros de localidades e personagens permanecem limitados ao conteúdo confirmado pelo autor. Novos detalhes serão adicionados conforme o cânone for enviado.
 
 ## Amazon
 CTA configurado para: https://www.amazon.com.br/dp/B0HV6X9HLR
