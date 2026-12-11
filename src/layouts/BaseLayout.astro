@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
-const { title = 'Aethrion — O mundo conhecido', description = 'Entre nas Crônicas do Negro e do Dourado e descubra o mundo de Aethrion.' } = Astro.props;
+const { title = 'Universo de Aethrion', description = 'Explore o universo de Aethrion e as Crônicas do Negro e do Dourado.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090b0c" />
+    <meta name="theme-color" content="#090807" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -16,26 +16,26 @@ const { title = 'Aethrion — O mundo conhecido', description = 'Entre nas Crôn
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap" rel="stylesheet" />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Aethrion, página inicial"><span class="wordmark-mark" aria-hidden="true">✦</span><span>AETHRION<small>O MUNDO CONHECIDO</small></span></a>
+      <a class="wordmark" href="/" aria-label="Universo de Aethrion, início"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
       <nav aria-label="Navegação principal">
+        <a href="/">Início</a>
         <a href="/atlas/">Atlas</a>
         <a href="/personagens/">Personagens</a>
-        <a href="/#cronicas">Crônicas</a>
-        <a class="nav-book" href="/#livro">O livro <span>↗</span></a>
+        <a class="nav-book" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Adquirir o livro <span>↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">☰</button>
     </header>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação móvel" hidden>
-      <a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a><a href="/#cronicas">Crônicas</a><a href="/#livro">O livro</a>
+      <a href="/">Início</a><a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a><a href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Adquirir o livro ↗</a>
     </nav>
     <main id="conteudo"><slot /></main>
     <footer class="site-footer">
-      <a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">✦</span><span>AETHRION<small>O MUNDO CONHECIDO</small></span></a>
+      <a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
       <p>Um universo em expansão. Uma história que continua.</p>
       <span class="footer-rule"></span>
       <small>© {new Date().getFullYear()} Crônicas do Negro e do Dourado · Caio Almeida</small>
@@ -49,7 +49,6 @@ const { title = 'Aethrion — O mundo conhecido', description = 'Entre nas Crôn
         toggle.setAttribute('aria-label', open ? 'Abrir menu' : 'Fechar menu');
         if (mobile) mobile.hidden = open;
       });
-
       const intro = document.querySelector('[data-intro]');
       const finishIntro = () => {
         intro?.classList.add('intro-out');
@@ -60,33 +59,28 @@ const { title = 'Aethrion — O mundo conhecido', description = 'Entre nas Crôn
       try { hasSeenIntro = sessionStorage.getItem('aethrion-intro-seen') === '1'; } catch {}
       if (intro && !hasSeenIntro && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-active');
-        window.addEventListener('load', () => window.setTimeout(finishIntro, 2200), { once: true });
+        window.addEventListener('load', () => window.setTimeout(finishIntro, 4300), { once: true });
         intro.querySelector('[data-skip-intro]')?.addEventListener('click', finishIntro);
       } else if (intro) intro.remove();
-
       const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
       }), { threshold: 0.12 });
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
       document.querySelectorAll('.map-frame img').forEach((img) => {
         const frame = img.closest('.map-frame');
         const fallback = frame?.querySelector('.map-fallback');
         const showMap = () => { if (fallback) fallback.hidden = true; };
-        const showFallback = () => { img.hidden = true; };
+        const showFallback = () => { img.hidden = true; if (fallback) fallback.hidden = false; };
         img.addEventListener('load', showMap, { once: true });
         img.addEventListener('error', showFallback, { once: true });
         if (img.complete && img.naturalWidth > 0) showMap();
       });
-
       document.querySelectorAll('[data-city]').forEach((button) => button.addEventListener('click', () => {
         const dialog = document.querySelector('#place-dialog');
         const frame = button.closest('.map-frame');
         if (!dialog) return;
-        const title = dialog.querySelector('[data-dialog-title]');
-        const body = dialog.querySelector('[data-dialog-body]');
-        title.textContent = button.dataset.city;
-        body.textContent = button.dataset.detail || 'As informações deste lugar serão ampliadas conforme o cânone literário for confirmado.';
+        dialog.querySelector('[data-dialog-title]').textContent = button.dataset.city;
+        dialog.querySelector('[data-dialog-body]').textContent = button.dataset.detail || 'Este registro será ampliado quando houver informação canônica confirmada.';
         frame?.classList.add('zoomed');
         dialog.showModal();
       }));
