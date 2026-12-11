@@ -22,27 +22,30 @@ jobs:
       - name: Extract image assets safely
         run: |
           python - <<'PY'
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
           from zipfile import ZipFile
           import shutil
 
           archive = Path("public/images/universo-aethrion-assets.zip")
           destination = Path("public/images")
+          prefix = "universo-aethrion-assets/"
           with ZipFile(archive) as z:
-              members = z.namelist()
-              for name in members:
-                  p = Path(name)
+              for info in z.infolist():
+                  name = info.filename
+                  p = PurePosixPath(name)
                   if p.is_absolute() or ".." in p.parts:
                       raise SystemExit(f"Unsafe archive path: {name}")
-                  if not name.startswith("public/images/"):
-                      raise SystemExit(f"Unexpected archive path: {name}")
-              for info in z.infolist():
-                  if info.is_dir():
+                  if name in (prefix, "universo-aethrion-assets/"):
                       continue
-                  relative = Path(info.filename).relative_to("public/images")
+                  if not name.startswith(prefix):
+                      raise SystemExit(f"Unexpected archive path: {name}")
+                  relative = Path(*p.parts[1:])
                   if not relative.parts:
                       continue
                   target = destination / relative
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                      continue
                   target.parent.mkdir(parents=True, exist_ok=True)
                   with z.open(info) as source, target.open("wb") as output:
                       shutil.copyfileobj(source, output)
