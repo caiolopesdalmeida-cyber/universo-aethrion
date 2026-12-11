@@ -9,3 +9,6 @@ Exportar e adicionar as artes originais do autor nestes caminhos:
 - personagens/<slug>.webp — retratos individuais aprovados
 
 Os arquivos enviados na conversa não são copiados automaticamente para o repositório. Não substitua essas artes por imagens genéricas sem aprovação do autor.
+
+
+Archive extraction requested from mobile upload.
