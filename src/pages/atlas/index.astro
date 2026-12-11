@@ -15,5 +15,4 @@ import { continents } from '../../data/world';
     <div class="map-caption"><span>Vardhena — continente central</span><span>Eryndor — arquipélago a leste</span></div>
     <div class="notice atlas-notice">As demais terras ainda não foram reveladas nos registros disponíveis. Seus espaços permanecem em branco até que as Crônicas lhes deem nome.</div>
   </section>
-  <section class="section continent-selection"><div class="section-heading"><span class="eyebrow">Cartas continentais</span><h2>Escolha uma <em>terra.</em></h2></div><div class="continent-grid">{continents.map((c)=><a class="continent-card" data-continent={c.slug} href={`/atlas/${c.slug}/`}><div class="continent-art" style={`background-image:linear-gradient(0deg,rgba(7,6,5,.97),rgba(7,6,5,.08)),url('/images/atlas/continentes/${c.slug}.webp')`}></div><div class="card-copy"><span class="card-meta">{c.position}</span><h3>{c.name}</h3><p>{c.description}</p><span class="text-link">Abrir carta continental ↗</span></div></a>)}</div></section>
 </BaseLayout>
