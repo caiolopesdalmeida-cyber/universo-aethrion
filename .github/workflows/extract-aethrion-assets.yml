@@ -19,37 +19,60 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Extract image assets safely
+      - name: Extract and normalize image assets
         run: |
           python - <<'PY'
           from pathlib import Path, PurePosixPath
           from zipfile import ZipFile
           import shutil
 
-          archive = Path("public/images/universo-aethrion-assets.zip")
           destination = Path("public/images")
-          prefix = "universo-aethrion-assets/"
-          with ZipFile(archive) as z:
-              for info in z.infolist():
-                  name = info.filename
-                  p = PurePosixPath(name)
-                  if p.is_absolute() or ".." in p.parts:
-                      raise SystemExit(f"Unsafe archive path: {name}")
-                  if name in (prefix, "universo-aethrion-assets/"):
-                      continue
-                  if not name.startswith(prefix):
-                      raise SystemExit(f"Unexpected archive path: {name}")
-                  relative = Path(*p.parts[1:])
-                  if not relative.parts:
-                      continue
-                  target = destination / relative
-                  if info.is_dir():
-                      target.mkdir(parents=True, exist_ok=True)
-                      continue
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  with z.open(info) as source, target.open("wb") as output:
-                      shutil.copyfileobj(source, output)
-          archive.unlink()
+          archive = destination / "universo-aethrion-assets.zip"
+          if archive.exists():
+              prefix = "universo-aethrion-assets/"
+              with ZipFile(archive) as z:
+                  for info in z.infolist():
+                      name = info.filename
+                      p = PurePosixPath(name)
+                      if p.is_absolute() or ".." in p.parts:
+                          raise SystemExit(f"Unsafe archive path: {name}")
+                      if name.rstrip("/") == "universo-aethrion-assets":
+                          continue
+                      if not name.startswith(prefix):
+                          raise SystemExit(f"Unexpected archive path: {name}")
+                      relative_parts = p.parts[1:]
+                      if relative_parts[:2] == ("public", "images"):
+                          relative_parts = relative_parts[2:]
+                      relative = Path(*relative_parts)
+                      if not relative.parts:
+                          continue
+                      target = destination / relative
+                      if info.is_dir():
+                          target.mkdir(parents=True, exist_ok=True)
+                          continue
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(info) as source, target.open("wb") as output:
+                          shutil.copyfileobj(source, output)
+              archive.unlink()
+
+          # Repair files from an earlier extraction that retained the public/images prefix.
+          nested = destination / "public" / "images"
+          if nested.exists():
+              for item in nested.iterdir():
+                  target = destination / item.name
+                  if target.exists():
+                      if item.is_dir() and target.is_dir():
+                          for child in item.iterdir():
+                              child_target = target / child.name
+                              if child_target.exists():
+                                  raise SystemExit(f"Refusing to overwrite {child_target}")
+                              shutil.move(str(child), str(child_target))
+                          item.rmdir()
+                      else:
+                          raise SystemExit(f"Refusing to overwrite {target}")
+                  else:
+                      shutil.move(str(item), str(target))
+              shutil.rmtree(destination / "public", ignore_errors=True)
           PY
       - name: Commit extracted assets
         run: |
