@@ -36,7 +36,6 @@ export const continents = [
     economy: 'Comércio, navegação, estaleiros e rotas marítimas',
     regions: [
       { name: 'Luminar', detail: 'Cidade na maior ilha de Eryndor, junto a uma baía profunda protegida por promontórios de pedra. Seus estaleiros, galpões e docas sustentam o comércio marítimo. A cidade é governada por um Conselho das Casas Mercantes e dos Capitães. Sua influência nasce dos navios, dos estaleiros e do controle das passagens.' },
-      { name: 'Mirialis Selevim', detail: 'Casa influente de Eryndor, associada às rotas marítimas oficiais e não oficiais, conforme a carta de referência fornecida pelo autor.' },
     ],
   },
 ];
@@ -49,4 +48,5 @@ export const characters = [
   { slug: 'ludwig-lathar', name: 'Ludwig Lathar', role: 'O nobre', note: 'Nobre e aliado de Kai.', portrait: null },
   { slug: 'valerius-noxus', name: 'Valerius Noxus', role: 'O rival', note: 'Senhor do Norte e rival político de Kai.', portrait: null },
   { slug: 'criatura-da-floresta', name: 'A Criatura da Floresta', role: 'O monstro', note: 'Uma criatura monstruosa que representa o terror das matas.', portrait: null },
+  { slug: 'mirialis-selevim', name: 'Mirialis Selevim', role: 'A Casa Selevim', note: 'Figura ligada à Casa Selevim, influente nas rotas marítimas oficiais e não oficiais de Eryndor.', portrait: null },
 ];
