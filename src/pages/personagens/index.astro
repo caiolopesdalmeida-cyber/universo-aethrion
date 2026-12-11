@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { characters } from '../../data/world';
+---
+<BaseLayout title="Personagens — Aethrion" description="Conheça as figuras das Crônicas do Negro e do Dourado.">
+  <section class="page-hero"><span class="eyebrow">As vozes das Crônicas</span><h1 class="display">Aqueles que<br/><em>movem a história.</em></h1><p class="lead">Reis, aliados, rivais e criaturas. Cada personagem ocupa um lugar no destino de Aethrion.</p></section>
+  <section class="section" style="padding-top:55px"><div class="character-grid">{characters.map((person)=><article class="character-card" id={person.slug}><div class="portrait-art"></div><span class="portrait-placeholder">Retrato oficial a integrar</span><div class="card-copy"><span class="card-meta">{person.role}</span><h2 style="font:500 27px var(--serif);margin:8px 0">{person.name}</h2><p>{person.note}</p></div></article>)}</div><p class="notice" style="margin-top:30px">Os cards estão preparados para receber os retratos oficiais. Não foram atribuídas aparências novas aos personagens sem referência visual aprovada.</p></section>
+</BaseLayout>

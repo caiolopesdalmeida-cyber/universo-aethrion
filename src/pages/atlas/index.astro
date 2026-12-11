@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { continents } from '../../data/world';
+---
+<BaseLayout title="Atlas de Aethrion" description="Cartografia dos continentes conhecidos de Aethrion.">
+  <section class="page-hero"><span class="eyebrow">Cartografia oficial · Aethrion</span><h1 class="display">O Atlas<br/><em>do mundo conhecido.</em></h1><p class="lead">Dois continentes foram registrados. Outros permanecem velados, aguardando que as próximas crônicas revelem suas fronteiras.</p></section>
+  <section class="section">
+    <div class="map-frame"><img src="/images/aethrion-mapa-mundi.webp" alt="Mapa-múndi de Aethrion" onerror="this.style.display='none'"/><div class="map-fallback">MAPA-MÚNDI OFICIAL · ARTE CARTOGRÁFICA A INTEGRAR</div><a class="map-pin" style="left:48%;top:48%" href="/atlas/vardhena/">Vardhena</a><a class="map-pin" style="left:78%;top:22%" href="/atlas/eryndor/">Eryndor</a></div>
+    <div class="map-caption"><span>Vardhena — continente central</span><span>Eryndor — arquipélago a leste</span></div>
+    <div class="notice" style="margin-top:28px">As posições dos marcadores são provisórias nesta primeira estrutura. A imagem cartográfica enviada pelo autor será integrada como camada principal, com os pontos reposicionados sobre as coordenadas exatas dos continentes.</div>
+  </section>
+  <section class="section" style="padding-top:0"><div class="continent-grid">{continents.map((c)=><a class="continent-card" href={`/atlas/${c.slug}/`}><div class="continent-art"></div><div class="card-copy"><span class="card-meta">{c.position}</span><h3>{c.name}</h3><p>{c.description}</p><span class="text-link">Abrir carta continental ↗</span></div></a>)}</div></section>
+</BaseLayout>
