@@ -1,13 +1,14 @@
 ---
 import '../styles/global.css';
-const { title = 'Universo de Aethrion', description = 'Explore o universo de Aethrion e as Crônicas do Negro e do Dourado.' } = Astro.props;
+import '../styles/experience.css';
+const { title = 'Universo de Aethrion', description = 'Explore o universo literário de Aethrion.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090807" />
+    <meta name="theme-color" content="#080706" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -23,10 +24,8 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo de Aet
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Universo de Aethrion, início"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
       <nav aria-label="Navegação principal">
-        <a href="/">Início</a>
-        <a href="/atlas/">Atlas</a>
-        <a href="/personagens/">Personagens</a>
-        <a class="nav-book" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Adquirir o livro <span>↗</span></a>
+        <a href="/">Início</a><a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a>
+        <a class="nav-book" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">O Livro I <span>↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">☰</button>
     </header>
@@ -36,8 +35,7 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo de Aet
     <main id="conteudo"><slot /></main>
     <footer class="site-footer">
       <a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
-      <p>Um universo em expansão. Uma história que continua.</p>
-      <span class="footer-rule"></span>
+      <p>Um universo em expansão. Uma história que continua.</p><span class="footer-rule"></span>
       <small>© {new Date().getFullYear()} Crônicas do Negro e do Dourado · Caio Almeida</small>
     </footer>
     <script>
@@ -50,44 +48,46 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo de Aet
         if (mobile) mobile.hidden = open;
       });
       const intro = document.querySelector('[data-intro]');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let seen = true;
+      try { seen = sessionStorage.getItem('aethrion-intro-seen') === '1'; } catch {}
       const finishIntro = () => {
         intro?.classList.add('intro-out');
         document.documentElement.classList.remove('intro-active');
         try { sessionStorage.setItem('aethrion-intro-seen', '1'); } catch {}
+        window.setTimeout(() => intro?.remove(), 1500);
       };
-      let hasSeenIntro = false;
-      try { hasSeenIntro = sessionStorage.getItem('aethrion-intro-seen') === '1'; } catch {}
-      if (intro && !hasSeenIntro && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (intro && !seen && !reduced) {
         document.documentElement.classList.add('intro-active');
-        window.addEventListener('load', () => window.setTimeout(finishIntro, 4300), { once: true });
+        window.addEventListener('load', () => window.setTimeout(finishIntro, 3600), { once: true });
         intro.querySelector('[data-skip-intro]')?.addEventListener('click', finishIntro);
-      } else if (intro) intro.remove();
-      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      }), { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-      document.querySelectorAll('.map-frame img').forEach((img) => {
-        const frame = img.closest('.map-frame');
-        const fallback = frame?.querySelector('.map-fallback');
-        const showMap = () => { if (fallback) fallback.hidden = true; };
-        const showFallback = () => { img.hidden = true; if (fallback) fallback.hidden = false; };
-        img.addEventListener('load', showMap, { once: true });
-        img.addEventListener('error', showFallback, { once: true });
-        if (img.complete && img.naturalWidth > 0) showMap();
-      });
-      document.querySelectorAll('[data-city]').forEach((button) => button.addEventListener('click', () => {
-        const dialog = document.querySelector('#place-dialog');
-        const frame = button.closest('.map-frame');
+      } else intro?.remove();
+      if ('IntersectionObserver' in window && !reduced) {
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      document.querySelectorAll('[data-city], [data-character]').forEach((button) => button.addEventListener('click', () => {
+        const dialog = document.querySelector('#detail-dialog');
         if (!dialog) return;
-        dialog.querySelector('[data-dialog-title]').textContent = button.dataset.city;
+        dialog.querySelector('[data-dialog-kicker]').textContent = button.dataset.kicker || 'Registro do atlas';
+        dialog.querySelector('[data-dialog-title]').textContent = button.dataset.city || button.dataset.character;
         dialog.querySelector('[data-dialog-body]').textContent = button.dataset.detail || 'Este registro será ampliado quando houver informação canônica confirmada.';
+        const portrait = dialog.querySelector('[data-dialog-image]');
+        if (portrait) {
+          if (button.dataset.portrait) { portrait.src = button.dataset.portrait; portrait.hidden = false; }
+          else { portrait.hidden = true; portrait.removeAttribute('src'); }
+        }
+        const frame = button.closest('.map-frame');
         frame?.classList.add('zoomed');
         dialog.showModal();
       }));
-      const placeDialog = document.querySelector('#place-dialog');
+      const dialog = document.querySelector('#detail-dialog');
       const closeDialog = () => document.querySelector('.map-frame.zoomed')?.classList.remove('zoomed');
-      document.querySelector('[data-dialog-close]')?.addEventListener('click', () => placeDialog?.close());
-      placeDialog?.addEventListener('close', closeDialog);
+      document.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('close', closeDialog);
+      dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     </script>
   </body>
 </html>

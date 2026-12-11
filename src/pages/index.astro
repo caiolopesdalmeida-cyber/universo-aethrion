@@ -3,31 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/world';
 ---
 <BaseLayout title="Universo de Aethrion" description="Entre nas Crônicas do Negro e do Dourado. Explore o Atlas e conheça as figuras que moldam Aethrion.">
-  <div class="intro" data-intro aria-hidden="true">
+  <div class="intro" data-intro>
     <div class="intro-inner">
-      <div class="imperial-seal" aria-label="Brasão imperial: serpente coroada envolvendo a árvore prateada">
-        <span class="seal-crown">♛</span>
-        <svg viewBox="0 0 320 320" role="img" aria-label="Serpente dourada envolvendo uma árvore prateada">
-          <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".42" stop-color="#c28a35"/><stop offset="1" stop-color="#704515"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8d9690"/></linearGradient></defs>
-          <circle cx="160" cy="164" r="112" fill="none" stroke="url(#gold)" stroke-width="15" stroke-dasharray="640 18" stroke-linecap="round"/>
-          <path d="M246 83 Q278 53 286 79 Q290 99 265 104 L246 99 L255 87" fill="url(#gold)" stroke="#e4bd70" stroke-width="3"/>
-          <path d="M160 255 V145 M160 181 L116 132 M160 181 L204 132 M160 157 L133 98 M160 157 L187 98 M160 211 L111 190 M160 211 L209 190 M116 132 L91 116 M116 132 L121 98 M204 132 L229 116 M204 132 L199 98 M133 98 L116 77 M133 98 L145 69 M187 98 L174 69 M187 98 L204 77" fill="none" stroke="url(#silver)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M130 255 Q160 238 190 255" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <img class="intro-standard" src="/images/heraldica/estandarte-mortis-aurea.png" alt="Estandarte imperial de Mortis Aurea: serpente dourada coroada envolvendo uma árvore prateada" />
+      <p class="intro-kicker">As crônicas aguardam</p>
       <div class="intro-title">UNIVERSO DE AETHRION</div>
-      <button class="intro-skip" type="button" data-skip-intro>Adentrar o universo</button>
+      <button class="intro-skip" type="button" data-skip-intro>Adentrar o universo <span>↗</span></button>
     </div>
   </div>
   <section class="home-hero">
-    <div class="hero-backdrop"></div>
+    <div class="hero-backdrop" role="img" aria-label="Fortaleza ancestral erguida sobre montanhas, ruínas e cascatas sob uma luz dourada"></div>
     <div class="hero-content">
-      <span class="eyebrow">Um universo escrito em cinzas e ouro</span>
+      <span class="eyebrow">Crônicas do Negro e do Dourado</span>
       <h1 class="display">Há mundos que<br/>não cabem <em>em páginas.</em></h1>
       <p class="lead">Reinos nascidos das ruínas. Povos separados por mares e montanhas. Histórias cujo fim ainda não foi escrito.</p>
-      <a class="parchment-cta" href="/atlas/"><span>Adentrar Aethrion</span><b>✧</b></a>
+      <a class="parchment-cta" href="/atlas/"><span>Adentrar Aethrion</span><b>✦</b></a>
     </div>
-    <div class="hero-bottom"><span>CRÔNICAS DO NEGRO E DO DOURADO</span><span>EX TENEBRIS, IMPERIUM</span></div>
+    <div class="hero-bottom"><span>UM UNIVERSO EM EXPANSÃO</span><span>EX TENEBRIS, IMPERIUM</span></div>
+    <span class="hero-ornament" aria-hidden="true">✧</span>
   </section>
   <section class="thresholds-section">
     <div class="section-heading centered reveal"><span class="eyebrow">Escolha por onde começar</span><h2>As portas de <em>Aethrion</em></h2><p>O universo se revela aos poucos. Cada caminho guarda uma parte de sua história.</p></div>
@@ -37,7 +30,7 @@ import { site } from '../data/world';
     </div>
   </section>
   <section class="first-chronicle">
-    <div class="book-art reveal"><img src="/images/cronicas-capa.webp" alt="Capa de Crônicas do Negro e do Dourado, Livro I" onerror="this.parentElement.classList.add('cover-fallback')"/><span class="cover-fallback-title">CRÔNICAS DO<br/><b>NEGRO E DO DOURADO</b><small>I · CINZAS DO PASSADO</small></span></div>
-    <div class="chronicle-copy reveal"><span class="eyebrow">A primeira crônica</span><h2>O começo de<br/><em>um novo império.</em></h2><p>Quando Arkhavel caiu, o mundo aprendeu a temer a magia. Kai sobreviveu ao colapso — e atravessou os séculos carregando o preço disso. Agora, nas terras queimadas onde a antiga cidade existiu, uma nova história começa a ser escrita.</p><a class="parchment-cta" href={site.amazonUrl} target="_blank" rel="noopener noreferrer"><span>Adquirir o Livro I na Amazon</span><b>↗</b></a></div>
+    <div class="book-art reveal"><img src="/images/livro/capa-frontal.png" alt="Capa de Crônicas do Negro e do Dourado, Livro I: Cinzas do Passado, a Semente de um Novo Império" /></div>
+    <div class="chronicle-copy reveal"><span class="eyebrow">A primeira crônica · Livro I</span><h2>O começo de<br/><em>um novo império.</em></h2><p>Quando Arkhavel caiu, o mundo aprendeu a temer a magia. Kai sobreviveu ao colapso — e atravessou os séculos carregando o preço disso. Agora, nas terras queimadas onde a antiga cidade existiu, uma nova história começa a ser escrita.</p><a class="parchment-cta" href={site.amazonUrl} target="_blank" rel="noopener noreferrer"><span>Adquirir o Livro I na Amazon</span><b>↗</b></a><p class="book-note">Leia o primeiro volume de Crônicas do Negro e do Dourado.</p></div>
   </section>
 </BaseLayout>
