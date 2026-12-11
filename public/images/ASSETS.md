@@ -12,3 +12,5 @@ Os arquivos enviados na conversa não são copiados automaticamente para o repos
 
 
 Archive extraction requested from mobile upload.
+
+Extraction retry with archive root folder support.
