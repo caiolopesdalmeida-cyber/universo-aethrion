@@ -87,7 +87,7 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo liter√
         frame?.classList.add('zoomed');
         dialog.showModal();
       }));
-      const dialog = document.querySelector('#detail-dialog');
+      const dialog = document.querySelector<HTMLDialogElement>('#detail-dialog');
       const closeDialog = () => document.querySelector('.map-frame.zoomed')?.classList.remove('zoomed');
       document.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog?.close());
       dialog?.addEventListener('close', closeDialog);
