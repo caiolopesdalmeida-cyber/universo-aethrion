@@ -22,19 +22,19 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo liter�
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Universo de Aethrion, início"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
+      <a class="wordmark" href="/" aria-label="Universo de Aethrion, início"><img class="wordmark-globe" src="/images/aethrion-globe.svg" alt="" width="42" height="42" /><span>UNIVERSO DE AETHRION</span></a>
       <nav aria-label="Navegação principal">
         <a href="/">Início</a><a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a>
-        <a class="nav-book" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">O Livro I <span>↗</span></a>
+        <a class="nav-book" href="/#livro">Conhecer o Livro I <span>↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">☰</button>
     </header>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação móvel" hidden>
-      <a href="/">Início</a><a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a><a href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Adquirir o livro ↗</a>
+      <a href="/">Início</a><a href="/atlas/">Atlas</a><a href="/personagens/">Personagens</a><a href="/#livro">Conhecer o Livro I ↗</a>
     </nav>
     <main id="conteudo"><slot /></main>
     <footer class="site-footer">
-      <a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">♛</span><span>UNIVERSO DE AETHRION</span></a>
+      <a class="wordmark footer-mark" href="/"><img class="wordmark-globe" src="/images/aethrion-globe.svg" alt="" width="42" height="42" /><span>UNIVERSO DE AETHRION</span></a>
       <p>Um universo em expansão. Uma história que continua.</p><span class="footer-rule"></span>
       <small>© {new Date().getFullYear()} Crônicas do Negro e do Dourado · Caio Almeida</small>
     </footer>
