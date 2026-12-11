@@ -80,15 +80,28 @@ const { title = 'Universo de Aethrion', description = 'Explore o universo liter�
         body.textContent = button.dataset.detail || 'Este registro será ampliado quando houver informação canônica confirmada.';
         const portrait = dialog.querySelector<HTMLImageElement>('[data-dialog-image]');
         if (portrait) {
-          if (button.dataset.portrait) { portrait.src = button.dataset.portrait; portrait.hidden = false; }
-          else { portrait.hidden = true; portrait.removeAttribute('src'); }
+          if (button.dataset.portrait) { portrait.src = button.dataset.portrait; portrait.alt = `Retrato de ${button.dataset.character || 'personagem'}`; portrait.hidden = false; }
+          else { portrait.hidden = true; portrait.removeAttribute('src'); portrait.alt = ''; }
         }
         const frame = button.closest('.map-frame');
+        if (frame && button.dataset.city) {
+          const frameRect = frame.getBoundingClientRect();
+          const pinRect = button.getBoundingClientRect();
+          const x = ((pinRect.left + pinRect.width / 2 - frameRect.left) / frameRect.width) * 100;
+          const y = ((pinRect.top + pinRect.height / 2 - frameRect.top) / frameRect.height) * 100;
+          frame.style.setProperty('--zoom-x', `${x}%`);
+          frame.style.setProperty('--zoom-y', `${y}%`);
+        }
         frame?.classList.add('zoomed');
         dialog.showModal();
       }));
       const dialog = document.querySelector<HTMLDialogElement>('#detail-dialog');
-      const closeDialog = () => document.querySelector('.map-frame.zoomed')?.classList.remove('zoomed');
+      const closeDialog = () => {
+        const frame = document.querySelector<HTMLElement>('.map-frame.zoomed');
+        frame?.classList.remove('zoomed');
+        frame?.style.removeProperty('--zoom-x');
+        frame?.style.removeProperty('--zoom-y');
+      };
       document.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog?.close());
       dialog?.addEventListener('close', closeDialog);
       dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
