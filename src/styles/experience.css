@@ -42,3 +42,5 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2d28f;outline-offset:4p
 .eryndor-entity-mask:after{content:"";position:absolute;inset:5px;border:1px solid rgba(126,86,39,.24)}
 .character-card[data-character-portrait="mirialis-selevim"] .portrait-art{background-image:linear-gradient(145deg,#1b1710,#080706)!important}
 @media(max-width:760px){.hero-secondary-link{display:block;width:max-content;margin:14px 0 0}.book-actions{align-items:flex-start;flex-direction:column}}
+
+.character-card[data-character-portrait="mirialis-selevim"] .portrait-placeholder{position:absolute;z-index:3;top:42%;left:12%;right:12%;padding:12px 8px;border:1px solid #c49a5077;background:#090807b8;color:#d8c39b;text-align:center;font:10px var(--display);letter-spacing:.12em;text-transform:uppercase}
