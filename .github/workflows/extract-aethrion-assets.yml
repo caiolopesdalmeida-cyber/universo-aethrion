@@ -6,6 +6,7 @@ on:
     paths:
       - "public/images/universo-aethrion-assets.zip"
       - ".github/workflows/extract-aethrion-assets.yml"
+      - "public/images/ASSETS.md"
 
 permissions:
   contents: write
