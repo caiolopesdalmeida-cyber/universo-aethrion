@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/world';
 ---
-<BaseLayout title="Universo de Aethrion" description="Entre nas Crônicas do Negro e do Dourado. Explore o Atlas e conheça as figuras que moldam Aethrion.">
+<BaseLayout title="Universo de Aethrion" description="Conheça Crônicas do Negro e do Dourado, o Livro I Cinzas do Passado, e explore o mundo de Aethrion.">
   <div class="intro" data-intro>
     <div class="intro-inner">
       <img class="intro-standard" src="/images/heraldica/estandarte-mortis-aurea.png" alt="Estandarte imperial de Mortis Aurea: serpente dourada coroada envolvendo uma árvore prateada" />
@@ -16,13 +17,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <span class="eyebrow">Crônicas do Negro e do Dourado</span>
       <h1 class="display">Há mundos que<br/>não cabem <em>em páginas.</em></h1>
       <p class="lead">Reinos nascidos das ruínas. Povos separados por mares e montanhas. Histórias cujo fim ainda não foi escrito.</p>
-      <a class="parchment-cta" href="/atlas/"><span>Adentrar Aethrion</span><b>✦</b></a>
+      <a class="parchment-cta" href="#livro"><span>Conhecer o Livro I</span><b>✦</b></a>
+      <a class="hero-secondary-link" href="/atlas/">Explorar o Atlas de Aethrion ↗</a>
     </div>
     <div class="hero-bottom"><span>UM UNIVERSO EM EXPANSÃO</span><span>EX TENEBRIS, IMPERIUM</span></div>
     <span class="hero-ornament" aria-hidden="true">✧</span>
   </section>
+  <section id="livro" class="first-chronicle" aria-labelledby="book-title">
+    <div class="book-art reveal">
+      <img src="/images/livro/capa-frontal.png" alt="Capa oficial de Crônicas do Negro e do Dourado — Livro I: Cinzas do Passado" />
+    </div>
+    <div class="chronicle-copy reveal">
+      <span class="eyebrow">Volume I · A primeira crônica</span>
+      <p class="book-series">CRÔNICAS DO NEGRO E DO DOURADO</p>
+      <h2 id="book-title">Cinzas do Passado,<br/><em>a Semente de um Novo Império.</em></h2>
+      <p class="book-intro">Uma história. Um império. Um legado. Descubra como nasceu o Império Negro e Dourado.</p>
+      <p>Após o Colapso Arcano, o mundo mudou. Das ruínas de Arkhavel e das terras marcadas pela destruição, Kai inicia uma jornada que transforma sobrevivência em reconstrução, reúne povos e territórios e lança as bases de Mortis Aurea.</p>
+      <p>Entre alianças, disputas de poder, juramentos e escolhas que moldam reinos, nasce um império — e começa uma história cujo legado ultrapassará suas próprias fronteiras.</p>
+      <div class="book-actions">
+        <a class="parchment-cta" href={site.amazonUrl} target="_blank" rel="noopener noreferrer"><span>Comprar na Amazon</span><b>↗</b></a>
+        <span class="book-author">Uma obra de Caio Almeida</span>
+      </div>
+    </div>
+  </section>
   <section class="thresholds-section">
-    <div class="section-heading centered reveal"><span class="eyebrow">Escolha por onde começar</span><h2>As portas de <em>Aethrion</em></h2><p>O universo se revela aos poucos. Cada caminho guarda uma parte de sua história.</p></div>
+    <div class="section-heading centered reveal"><span class="eyebrow">Continue sua jornada</span><h2>As portas de <em>Aethrion</em></h2><p>O universo se revela aos poucos. Cada caminho guarda uma parte de sua história.</p></div>
     <div class="threshold-grid">
       <a class="threshold-card atlas-door reveal" href="/atlas/"><span class="door-number">I</span><div class="door-content"><span class="card-meta">Cartografia e territórios</span><h3>O Atlas</h3><p>Contemple as terras conhecidas, percorra suas fronteiras e descubra os lugares registrados nas Crônicas.</p><span class="door-link">Explorar os mapas <b>↗</b></span></div></a>
       <a class="threshold-card people-door reveal" href="/personagens/"><span class="door-number">II</span><div class="door-content"><span class="card-meta">Vidas e destinos</span><h3>Personagens</h3><p>Conheça aqueles que erguem impérios, desafiam coroas e deixam marcas na história.</p><span class="door-link">Conhecer personagens <b>↗</b></span></div></a>
